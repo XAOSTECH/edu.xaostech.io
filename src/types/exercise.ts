@@ -437,14 +437,6 @@ export function determineContentRating(
     category: SubjectCategory,
     topic: string
 ): ContentRating {
-    // Topics that are always safe
-    const allAgesSafe = [
-        'arithmetic', 'basic algebra', 'geometry basics', 'counting',
-        'vocabulary', 'grammar', 'reading', 'spelling',
-        'colors', 'shapes', 'animals', 'plants', 'weather',
-        'geography basics', 'maps', 'continents',
-    ];
-
     // Topics appropriate for 8+
     const age8Plus = [
         'fractions', 'decimals', 'percentages',
