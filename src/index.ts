@@ -33,8 +33,6 @@ import {
 } from './lib/parental-controls';
 import {
   getChildLandingPage,
-  getTimeLimitPage,
-  getOutsideHoursPage,
 } from './lib/child-ui';
 
 const app = new Hono<{ Bindings: Env }>();
