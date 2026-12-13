@@ -25,10 +25,6 @@ import { generateExercise, validateAnswer } from './lib/generator';
 import {
   parentalControlsMiddleware,
   getSessionWithControls,
-  logChildActivity,
-  updateTimeTracking,
-  contentContainsBlockedTopics,
-  getBlockedTopicsForLevel,
   checkTimeLimit,
 } from './lib/parental-controls';
 import {
