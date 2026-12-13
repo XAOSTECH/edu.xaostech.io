@@ -324,60 +324,7 @@ function generateFallbackExercise(
 // Import for fallback type
 type MultipleChoiceContent = import('../types/exercise').MultipleChoiceContent;
 
-// Import static exercise bank (legacy fallback)
-import { getStaticFallbackExercise, templateToExercise } from './exercise-bank';
 
-// Import D1-based exercise bank
-import { getExerciseFromD1 } from './d1-exercise-bank';
-
-/**
- * Generate a better fallback exercise using D1 first, then static bank
- */
-async function generateSmartFallbackAsync(
-    request: GenerateExerciseRequest,
-    subjectConfig: typeof SUBJECT_CONFIGS[Subject],
-    db?: D1Database
-): Promise<Exercise> {
-    // First, try to get from D1 database (if available)
-    if (db) {
-        try {
-            const d1Exercise = await getExerciseFromD1(
-                db,
-                request.subject,
-                request.category,
-                request.topic,
-                request.difficulty
-            );
-            if (d1Exercise) {
-                console.log('[GENERATOR] Using D1 exercise fallback');
-                return d1Exercise;
-            }
-        } catch (err) {
-            console.warn('[GENERATOR] D1 fallback failed, trying static bank:', err);
-        }
-    }
-
-    // Fall back to static bank
-    const staticExercise = getStaticFallbackExercise(
-        request.subject,
-        request.category,
-        request.topic,
-        request.difficulty
-    );
-
-    if (staticExercise) {
-        console.log('[GENERATOR] Using static exercise fallback');
-        return templateToExercise(
-            staticExercise,
-            request.subject,
-            (request.category || subjectConfig.categories[0]) as SubjectCategory,
-            request.topic
-        );
-    }
-
-    // If no static exercise found, use the generic fallback
-    return generateFallbackExercise(request, subjectConfig);
-}
 
 // Sync wrapper for backwards compatibility  
 function generateSmartFallback(
