@@ -9,7 +9,6 @@ import type {
     SubjectCategory,
     DifficultyLevel,
 } from '../types/exercise';
-import { determineContentRating } from '../types/exercise';
 
 interface D1Database {
     prepare(query: string): {
