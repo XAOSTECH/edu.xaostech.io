@@ -29,3 +29,4 @@ logs/
 package-lock.json
 .tmp
 .bak
+.wrangler/
